@@ -30,6 +30,14 @@ ALT: Wykres słupkowy korelacji Pearsona między długością zakończonych gabi
 
 ## Post 4
 
+Czy zgodność polityczna prezydenta i rządu wiąże się z szybszym wzrostem? Od 1995 r. realny PKB Polski rósł średnio o 3,94% rocznie przy zgodności i 3,81% przy różnych obozach. Po uwzględnieniu tempa UE różnica zmienia kierunek. To porównanie, nie dowód wpływu polityki.
+
+Grafika: `charts/04-prezydent-rzad.svg` (PNG generowany przez `cohabitation.py`).
+
+ALT: Poziomy wykres słupkowy średniorocznego realnego wzrostu PKB Polski i UE-27 od 7 marca 1995 do 16 sierpnia 2026 r. Przy zgodności politycznej prezydenta i rządu (7 619 dni): Polska 3,94%, UE 1,75%, przewaga 2,19 pkt proc. Przy różnych obozach (3 748 dni): Polska 3,81%, UE 1,38%, przewaga 2,43 pkt proc. Wyłączono 118 dni tymczasowego wykonywania obowiązków prezydenta w 2010 r. Źródło: Eurostat/FRED, 13.11.2026, obliczenia własne. Wyniki opisowe.
+
+## Post 5
+
 Metoda: interpolacja realnego PKB (dane kwartalne, wyrównane sezonowo). Wzrost przeliczony na rok według liczby dni rządu. Eurostat/FRED (13.11.2026), WDI. Badam wzrost w czasie urzędowania, nie wpływ polityki rządu.
 
 Dane i kod: https://github.com/skalapl/research/tree/main/analyses/pkb-za-rzadow-1995-2026
