@@ -1,6 +1,6 @@
 # skala. / 001 — Realny wzrost PKB za poszczególnych rządów
 
-**Wersja badania 1.0, 11.12.2026.** Obliczenia po weryfikacji dat gabinetów i ręcznej kontroli transkrypcji danych. Wyniki opisowe i eksploracyjne, bez identyfikacji przyczynowej.
+**Wersja badania 1.1, 11.12.2026.** Obliczenia po weryfikacji dat gabinetów i ręcznej kontroli transkrypcji danych. Wyniki opisowe i eksploracyjne, bez identyfikacji przyczynowej.
 
 ## Pytanie
 Jak szybko rosła polska gospodarka w okresach funkcjonowania kolejnych gabinetów? Jak wyglądało to w porównaniu z UE i światem? Czy długość funkcjonowania gabinetu wiąże się z tempem wzrostu?
@@ -29,8 +29,29 @@ Korelacja liczby dni i CAGR: −0,744 (13 gabinetów), −0,334 (15 gabinetów).
 - Przesunięcia obu końców o ±91, ±183, ±365 dni, bez zmiany długości i ekstrapolacji. Próba dostępna i wspólna dla wszystkich przesunięć. Nie identyfikują efektu polityki, mogą obejmować okresy następcy.
 - Symulacja 100 000 permutacji kolejności rzeczywistych 15 długości, ten sam okres 07.03.1995–13.12.2023, to samo obserwowane PKB. Ziarno 20261211. Dla każdej permutacji analogiczne CAGR i korelacje. Udział równie lub silniej ujemnych r warunkowy względem tego modelu, nie ogólna wartość p (kolejność nie musi być wymienna, hipotezy eksploracyjne, brak korekty wielokrotnych testów). Wyniki po korekcie daty: `results/permutation_summary.csv` i `results/permutation_samples.npz`. W próbie 13: 0,117% dla PL; 4,775% PL–UE, 2,174% PL–świat. W próbie 15 wyniki dużo mniej nietypowe. Symulacja nie stanowi dowodu przyczynowości ani rozstrzygającego testu hipotezy.
 
+## Zgodność polityczna prezydenta i rządu
+
+Czy tempo wzrostu PKB różniło się w zależności od tego, czy prezydent i rząd reprezentowali ten sam obóz polityczny? Kohabitację definiujemy operacyjnie jako okres, w którym głowa państwa oraz obóz kierujący rządem mają różne zaplecza polityczne. Klasyfikacja dotyczy pochodzenia i poparcia politycznego, a nie formalnego członkostwa w partii, jakości współpracy ani liczby wet.
+
+Przecięcie dat urzędowania prezydentów i gabinetów daje 22 przedziały. Sąsiednie przedziały o tym samym statusie łączymy w 12 epizodów: 5 zgodności, 6 kohabitacji i 1 okres przejściowy. Zakres: 07.03.1995–16.08.2026 (koniec pomiaru, nie koniec kadencji). Okres 10.04–06.08.2010 (118 dni) traktujemy osobno, gdy obowiązki prezydenta wykonywali kolejno Bronisław Komorowski, Bogdan Borusewicz i Grzegorz Schetyna. W klasyfikacji głównej pomijamy go w porównaniu obu grup. Oba gabinety Marka Belki zaliczamy do obozu SLD ze względu na ich zaplecze polityczne; dodatkowy wariant wyłącza je. Karola Nawrockiego przypisujemy do obozu PiS jako kandydata niezależnego popieranego przez PiS. Kody PO i PiS obejmują odpowiednie zaplecza koalicyjne. Zmiany klasyfikacji przy zmianie prezydenta nie wymagają zmiany gabinetu.
+
+Zachowujemy interpolację logarytmiczną kwartalnego realnego PKB z badania podstawowego. Dla każdej grupy sumujemy logarytmy zmian poziomu PKB w należących do niej przedziałach i przeliczamy wynik na rok według łącznej liczby dni: 100 × (exp(365,2425 × suma zmian logarytmicznych / suma dni) − 1). To geometryczne tempo wzrostu ważone czasem, nie średnia arytmetyczna CAGR gabinetów. UE-27 (stały skład) stanowi punkt odniesienia; odejmujemy jej analogiczny CAGR od CAGR Polski.
+
+| Układ | Dni | Polska | UE | PL minus UE (pkt proc.) |
+|---|---:|---:|---:|---:|
+| Ten sam obóz | 7 619 | 3,94% | 1,75% | +2,19 |
+| Różne obozy | 3 748 | 3,81% | 1,38% | +2,43 |
+
+Różnica wzrostu Polski wynosi +0,13 pkt proc. dla zgodności, a różnica względem UE −0,24 pkt proc. W wariancie od 31.10.1997 przewaga nad UE wynosi odpowiednio 2,13 i 2,10 pkt proc. Przy wyłączeniu kolejno jednego epizodu różnica CAGR Polski (zgodność minus kohabitacja) mieści się między −0,18 a +0,48 pkt proc.; po odjęciu tempa UE między −1,28 a +0,29 pkt proc. Kierunek różnicy nie jest odporny na dobór epizodów. Sprawdzamy również wyłączenie trwającego gabinetu, epizodów krótszych niż 180 dni, gabinetów Belki, przypisanie okresu przejściowego do zgodności i alternatywne kotwiczenie kwartalnych danych na wspólnym zakresie. Pełne wyniki: `results/cohabitation_summary.csv`.
+
+Nie identyfikujemy wpływu zgodności politycznej na wzrost. Mała liczba epizodów, ich nierówne długości, koniunktura i zmiany instytucjonalne (w tym wejście w życie Konstytucji w 1997 r.) ograniczają porównywalność. UE również nie jest doskonałą grupą kontrolną. Nie badamy konkretnych wet, ustaw, intensywności współpracy ani alternatywnego scenariusza wyborów. Brak odpornej różnicy opisowej nie oznacza braku skutków gospodarczych decyzji prezydenta.
+
+Źródła klasyfikacji: [Demagog – kohabitacja](https://demagog.org.pl/wypowiedzi/kohabitacja-w-iii-rp-ile-razy-miala-miejsce/), [ZPE – koalicje rządowe](https://zpe.gov.pl/a/schemat/DrUEbm28b), [Sejm – zaprzysiężenia prezydentów](https://www.sejm.gov.pl/sejm9.nsf/komunikat.xsp?documentId=88302293D566A47CC12585BA00290B74), [KPRP – p.o. prezydenta w 2010 r.](https://www.prezydent.pl/kancelaria/kierownictwo-kancelarii-historia/wykonujacy-obowiazki-prezydenta-rp), [KPRP – zaprzysiężenie Karola Nawrockiego](https://www.prezydent.pl/aktualnosci/wydarzenia/zaprzysiezenie-prezydenta-rp-karola-nawrockiego-%2C104583), [House of Commons Library – rząd Tuska i wybory prezydenckie 2025](https://commonslibrary.parliament.uk/research-briefings/CBP-10300/), [KPRP – wypowiedź o kandydaturze Marka Belki](https://www.prezydent.pl/kancelaria/archiwum/archiwum-aleksandra-kwasniewskiego/archiwum-wywiadow-krajowych/rok-2004/kwiecien-2004-r/gosc-radia-zet-26-kwietnia-2004-r). Daty poszczególnych prezydentów i ich źródła w `data/presidents.csv`, obozy gabinetów w `data/government_camps.csv`.
+
+Odtworzenie rozszerzenia (te same zależności co w badaniu podstawowym): `python cohabitation.py` generuje trzy tabele i wykres PNG/SVG; `python cohabitation.py --no-charts` zapisuje wyłącznie wyniki. Skrypt nie zmienia wcześniejszych obliczeń.
+
 ## Ograniczenia i decyzje
-PKB ogółem to miara produkcji, nie kompleksowa miara dobrobytu. Nie policzono PKB per capita, G20 ani kohabitacji prezydenta i rządu; są poza zakresem tej wersji. Niewielka próba, sąsiednie okresy, cykl gospodarczy, endogeniczna długość gabinetów, dobór progu, interpolacja, rewizje danych. Wyniki nie identyfikują wpływu polityki. Głównym punktem odniesienia jest UE ze względu na kwartalną rozdzielczość danych; porównanie ze światem ma charakter uzupełniający. Wartości prezentowane do dwóch miejsc to zaokrąglone oszacowania, nie dokładność pomiaru dziennego.
+PKB ogółem to miara produkcji, nie kompleksowa miara dobrobytu. Nie policzono PKB per capita ani G20; są poza zakresem tej wersji. Kohabitację analizujemy osobno. Niewielka próba, sąsiednie okresy, cykl gospodarczy, endogeniczna długość gabinetów, dobór progu, interpolacja, rewizje danych. Wyniki nie identyfikują wpływu polityki. Głównym punktem odniesienia jest UE ze względu na kwartalną rozdzielczość danych; porównanie ze światem ma charakter uzupełniający. Wartości prezentowane do dwóch miejsc to zaokrąglone oszacowania, nie dokładność pomiaru dziennego.
 
 ## Odtworzenie obliczeń
 
@@ -79,3 +100,5 @@ Kod jest udostępniany na warunkach licencji MIT (zob. [licencja repozytorium](h
 ## Dodatkowa kontrola pakietu
 
 W trakcie przygotowania repozytorium ponownie uruchomiono oryginalne skrypty i porównano ich wyniki z archiwum etapu 4. Wszystkie 13 plików wynikowych CSV/NPZ były identyczne bajtowo. Nie jest to niezależna weryfikacja poprawności wszystkich źródeł ani dowód przyczynowości. Dla Cimoszewicza metadane ELI wskazują wejście aktu w życie 24.02.1996; w badaniu zachowano datę powołania i zaprzysiężenia 07.02.1996, zgodną z chronologią rządu oraz [stenogramem Sejmu z 14.02.1996](https://orka2.sejm.gov.pl/Debata2.nsf/main/4EFBC019), w którym występuje jako Prezes Rady Ministrów.
+
+Wersja 1.1: dodano analizę kohabitacji, źródła klasyfikacji, osobny skrypt, wyniki i czwarty wykres. Bez zmian w danych PKB i wynikach analizy podstawowej.
