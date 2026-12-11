@@ -1,0 +1,15 @@
+source_id,provider,dataset,url,accessed_at,notes
+1,Eurostat via FRED,CLVMNACSCAB1GQPL,https://fred.stlouisfed.org/data/CLVMNACSCAB1GQPL,2026-12-11,Quarterly SA; chained 2010 PLN; version 2026-11-13; manual transcription checked against FRED table; attribution required
+2,ZPE,Rządy III RP,https://zpe.gov.pl/a/byc-premierem/DZZwv2PbC,2026-12-11,Secondary cross-check of office dates; primary appointment sources in data/government_sources.csv
+3,Prezydent RP,Belka I,https://www.prezydent.pl/kancelaria/archiwum/archiwum-aleksandra-kwasniewskiego/aktualnosci/rok-2004/uroczytsosc-powolania-rady-ministrow%2C29531%2Carchive,2026-12-11,Appointment
+4,Prezydent RP,Belka II,https://www.prezydent.pl/kancelaria/archiwum/archiwum-aleksandra-kwasniewskiego/aktualnosci/rok-2004/uroczystosc-powolania-rady-ministrow%2C29622%2Carchive,2026-12-11,Appointment
+5,Prezydent RP,Morawiecki III,https://www.prezydent.pl/kancelaria/archiwum/andrzej-duda/aktualnosci/nominacje/uroczystosc-powolania-przez-prezydenta-rp-nowego-rzadu%2C77895%C2%A0,2026-12-11,Appointment
+6,Prezydent RP,Tusk III,https://www.prezydent.pl/kancelaria/archiwum/andrzej-duda/aktualnosci/nominacje/prezydent-powolal-premiera-oraz-rade-ministrow%2C78734,2026-12-11,Appointment
+7,Eurostat via FRED,CLVMNACSCAB1GQEU272020,https://fred.stlouisfed.org/data/CLVMNACSCAB1GQEU272020,2026-12-11,Quarterly SA; chained 2010 EUR; fixed EU27_2020; version 2026-11-13; manual transcription checked against FRED table; attribution required
+8,World Bank WDI via Groundfact,NY.GDP.MKTP.KD.ZG WLD,https://www.groundfact.com/world/indicators/gdp_growth,2026-12-11,WDI annual growth; Groundfact snapshot 2026-08-09; rounded table manually checked; primary full export unavailable; CC BY 4.0
+9,World Bank,NY.GDP.MKTP.KD.ZG WLD,https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=1W,2026-12-11,Primary indicator reference; API not accessible in this session
+10,Monitor Polski,MP 1995 poz. 161,https://eli.gov.pl/eli/MP/1995/161/ogl,2026-12-11,Effective 1995-03-07; signed 1995-03-06
+11,Eurostat,Reuse terms,https://ec.europa.eu/eurostat/help/copyright-notice,2026-12-11,Statistical data reuse with attribution subject to exceptions
+12,GUS,Q3 2026 GDP preliminary estimate,https://stat.gov.pl/obszary-tematyczne/rachunki-narodowe/kwartalne-rachunki-narodowe/wstepny-szacunek-produktu-krajowego-brutto-w-3-kwartale-2026-r-%2C3%2C97.html,2026-12-11,"2026-11-30; later release, rounded PL growth cross-check"
+13,Eurostat,Q3 2026 GDP release,https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap,2026-12-11,"2026-12-07; later release, rounded EU growth cross-check"
+14,KPRM,Current PM,https://www.gov.pl/web/premier/wydarzenia,2026-12-11,Donald Tusk still PM in December 2026
