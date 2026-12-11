@@ -1,6 +1,6 @@
-# Wątek na X – projekt, 11.12.2026
+# Wątek na X – 11.12.2026
 
-Status: do akceptacji autora. Teksty poniżej można kopiować bez nagłówków. Link poniżej będzie działał po umieszczeniu katalogu na gałęzi main repozytorium.
+Treść wątku dotyczącego analizy wzrostu gospodarczego za poszczególnych rządów, wraz z grafikami i opisami alternatywnymi (ALT).
 
 ## Post 1
 
@@ -34,4 +34,4 @@ Metoda: interpolacja realnego PKB (dane kwartalne, wyrównane sezonowo). Wzrost 
 
 Dane i kod: https://github.com/skalapl/research/tree/main/analyses/pkb-za-rzadow-1995-2026
 
-Źródła bezpośrednie do opcjonalnej odpowiedzi: https://fred.stlouisfed.org/data/CLVMNACSCAB1GQPL ; https://fred.stlouisfed.org/data/CLVMNACSCAB1GQEU272020 ; https://www.groundfact.com/world/indicators/gdp_growth
+Bezpośrednie źródła danych: https://fred.stlouisfed.org/data/CLVMNACSCAB1GQPL ; https://fred.stlouisfed.org/data/CLVMNACSCAB1GQEU272020 ; https://www.groundfact.com/world/indicators/gdp_growth

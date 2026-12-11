@@ -1,12 +1,12 @@
 # skala. / 001 — Realny wzrost PKB za poszczególnych rządów
 
-**Wersja badania 1.0, 11.12.2026.** Pakiet do publikacji. Obliczenia po audycie dat i ręcznej kontroli transkrypcji. Wyniki opisowe i eksploracyjne, bez identyfikacji przyczynowej.
+**Wersja badania 1.0, 11.12.2026.** Obliczenia po weryfikacji dat gabinetów i ręcznej kontroli transkrypcji danych. Wyniki opisowe i eksploracyjne, bez identyfikacji przyczynowej.
 
 ## Pytanie
 Jak szybko rosła polska gospodarka w okresach funkcjonowania kolejnych gabinetów? Jak wyglądało to w porównaniu z UE i światem? Czy długość funkcjonowania gabinetu wiąże się z tempem wzrostu?
 
 ## Dane i audyt
-- Polska: Eurostat/FRED, CLVMNACSCAB1GQPL; UE-27 (stały skład 2020, obejmuje Polskę również przed akcesją): CLVMNACSCAB1GQEU272020. 127 obserwacji kwartalnych I kw. 1995–III kw. 2026, PKB realny, wyrównany sezonowo, w mln PLN/EUR, wielkości łańcuchowe z rokiem odniesienia 2010. Wersja źródłowa z 13.11.2026. Kontrola ręczna obu tabel FRED z plikami CSV: nie zauważono rozbieżności. Nie udało się uzyskać niezależnego eksportu maszynowego z API. GUS (30.11.2026) i Eurostat (7.12.2026) opublikowały nowsze komunikaty; dynamiki w III kw. 2026 na poziomie zaokrąglenia odpowiadają użytej wersji (PL 0,8% kw/kw i 3,6% r/r; UE 0,5% kw/kw). Nie potwierdzono identyczności całych szeregów po rewizjach; nie nazywać tej wersji najnowszą.
+- Polska: Eurostat/FRED, CLVMNACSCAB1GQPL; UE-27 (stały skład 2020, obejmuje Polskę również przed akcesją): CLVMNACSCAB1GQEU272020. 127 obserwacji kwartalnych I kw. 1995–III kw. 2026, PKB realny, wyrównany sezonowo, w mln PLN/EUR, wielkości łańcuchowe z rokiem odniesienia 2010. Wersja źródłowa z 13.11.2026. Kontrola ręczna obu tabel FRED z plikami CSV: nie zauważono rozbieżności. Nie udało się uzyskać niezależnego eksportu maszynowego z API. GUS (30.11.2026) i Eurostat (7.12.2026) opublikowały nowsze komunikaty; dynamiki w III kw. 2026 na poziomie zaokrąglenia odpowiadają użytej wersji (PL 0,8% kw/kw i 3,6% r/r; UE 0,5% kw/kw). Nie potwierdzono identyczności całych szeregów po rewizjach, dlatego analiza odnosi się do wskazanej wersji danych.
 - Świat: roczne dynamiki WDI NY.GDP.MKTP.KD.ZG, pośrednio Groundfact, snapshot 09.08.2026. Dane 1994–2025. Ręczna kontrola tabeli Groundfact, bez pełnego niezależnego eksportu WDI. Indeks z kumulacji 1+g/100; baza arbitralna. WDI CC BY 4.0, Eurostat dopuszcza ponowne wykorzystanie z podaniem źródła (z wyjątkami dotyczącymi cudzych praw).
 - Daty: akty powołania i archiwum Prezydenta RP; dodatkowo zestawienie ZPE. Skorygowano początek rządu Oleksego na 07.03.1995 (akt podpisany 06.03, obowiązujący od 07.03, M.P. 1995 nr 13 poz. 161). Pozostałe granice zgodne z datami aktów/komunikatów powołania lub zestawieniem premierów; linki w `sources.csv` i `data/government_sources.csv`. Daty z dokładnością do dnia, a nie godziny. Rząd Tuska III pozostaje w trakcie według KPRM w grudniu 2026. 
 
@@ -27,10 +27,10 @@ Korelacja liczby dni i CAGR: −0,744 (13 gabinetów), −0,334 (15 gabinetów).
 ## Testy odporności
 - Połówki: dokładny środek przedziału w dniach (także połowa dnia); osobny CAGR każdej połowy. 8/13 szybszy wzrost w drugiej połowie; średnia nieważona różnica +0,79 pkt proc. (PL–UE +0,24; PL–świat +0,76). Nie potwierdza systematycznego zwalniania w trakcie gabinetu. Test znaków jedynie opisowy.
 - Przesunięcia obu końców o ±91, ±183, ±365 dni, bez zmiany długości i ekstrapolacji. Próba dostępna i wspólna dla wszystkich przesunięć. Nie identyfikują efektu polityki, mogą obejmować okresy następcy.
-- Symulacja 100 000 permutacji kolejności rzeczywistych 15 długości, ten sam okres 07.03.1995–13.12.2023, to samo obserwowane PKB. Ziarno 20261211. Dla każdej permutacji analogiczne CAGR i korelacje. Udział równie lub silniej ujemnych r warunkowy względem tego modelu, nie ogólna wartość p (kolejność nie musi być wymienna, hipotezy eksploracyjne, brak korekty wielokrotnych testów). Wyniki po korekcie daty: `results/permutation_summary.csv` i `results/permutation_samples.npz`. W próbie 13: 0,117% dla PL; 4,775% PL–UE, 2,174% PL–świat. W próbie 15 wyniki dużo mniej nietypowe. Nie publikować tej symulacji jako dowodu przyczynowego ani rozstrzygającego testu.
+- Symulacja 100 000 permutacji kolejności rzeczywistych 15 długości, ten sam okres 07.03.1995–13.12.2023, to samo obserwowane PKB. Ziarno 20261211. Dla każdej permutacji analogiczne CAGR i korelacje. Udział równie lub silniej ujemnych r warunkowy względem tego modelu, nie ogólna wartość p (kolejność nie musi być wymienna, hipotezy eksploracyjne, brak korekty wielokrotnych testów). Wyniki po korekcie daty: `results/permutation_summary.csv` i `results/permutation_samples.npz`. W próbie 13: 0,117% dla PL; 4,775% PL–UE, 2,174% PL–świat. W próbie 15 wyniki dużo mniej nietypowe. Symulacja nie stanowi dowodu przyczynowości ani rozstrzygającego testu hipotezy.
 
 ## Ograniczenia i decyzje
-PKB ogółem to miara produkcji, nie kompleksowa miara dobrobytu. Nie policzono PKB per capita, G20 ani kohabitacji prezydenta i rządu; są poza zakresem tej wersji. Niewielka próba, sąsiednie okresy, cykl gospodarczy, endogeniczna długość gabinetów, dobór progu, interpolacja, rewizje danych. Wyniki nie identyfikują wpływu polityki. W głównej publikacji preferujemy UE ze względu na kwartalną rozdzielczość; świat jako uzupełnienie. Wartości prezentowane do dwóch miejsc to zaokrąglone oszacowania, nie dokładność pomiaru dziennego.
+PKB ogółem to miara produkcji, nie kompleksowa miara dobrobytu. Nie policzono PKB per capita, G20 ani kohabitacji prezydenta i rządu; są poza zakresem tej wersji. Niewielka próba, sąsiednie okresy, cykl gospodarczy, endogeniczna długość gabinetów, dobór progu, interpolacja, rewizje danych. Wyniki nie identyfikują wpływu polityki. Głównym punktem odniesienia jest UE ze względu na kwartalną rozdzielczość danych; porównanie ze światem ma charakter uzupełniający. Wartości prezentowane do dwóch miejsc to zaokrąglone oszacowania, nie dokładność pomiaru dziennego.
 
 ## Odtworzenie obliczeń
 
@@ -56,16 +56,16 @@ Kod korzysta z zapisanych danych wejściowych, bez dostępu do internetu i bez k
 - `data/` — zachowane wartości PKB Polski i UE, roczne dynamiki świata, daty i źródła dat gabinetów. Są to transkrypcje konkretnych wersji tabel, nie oryginalne eksporty dostawców.
 - `results/` — główna tabela (`benchmark_results.csv`), korelacje, wrażliwość na progi i przesunięcia, połówki, symulacje (`permutation_samples.npz` zawiera dziewięć tablic korelacji, po 100 tys. wartości).
 - `charts/` — oryginalne grafiki z etapu 4, PNG i SVG.
-- `sources.csv` — rejestr źródeł; `post.md` — projekt wątku oraz opisy ALT.
+- `sources.csv` — rejestr źródeł; `post.md` — treść wątku na X oraz opisy ALT.
 
-Wersje zależności to wersje użyte w teście odtworzenia pakietu, a nie odtworzony z pamięci plik środowiska pierwotnego. Zapisane wyniki mają zostać odtworzone z zachowaną precyzją; na innej platformie możliwe są minimalne różnice numeryczne.
+Plik zależności zawiera wersje bibliotek użyte podczas testu odtwarzalności, a nie zapis pierwotnego środowiska obliczeniowego. Zapisane wyniki mają zostać odtworzone z zachowaną precyzją; na innej platformie możliwe są minimalne różnice numeryczne.
 
 ## Aktualizacja badania
 
 Przy aktualizacji pobierz całe zrewidowane szeregi jednocześnie, odnotuj datę wersji, dopisz gabinety i datę końca pomiaru. Jeśli gabinet się zakończył, zmień status na completed i datę końca na dzień powołania następcy dopiero gdy oba końce są w zakresie interpolacji. Zachowaj poprzednią wersję publikacji; nie nadpisuj bez historii korekt.
 
 ## Historia zmian
-Etapy 1–3: wstępna baza, benchmarki, testy odporności. Etap 4: korekta daty Oleksego o jeden dzień (338→337), ponowne uruchomienie wszystkich analiz, ręczny audyt tabel i źródeł, PNG/SVG, projekt wątku. Najważniejsze wyniki nie zmieniły się jakościowo. Pakiet GitHub: połączono cztery skrypty w jeden punkt wejścia, oddzielono dane wejściowe od wyników i usunięto zależność od konkretnej ścieżki fontów. Algorytmy, dane oraz oryginalne wykresy pozostawiono bez zmian. Nie pobierano nowych rewizji PKB. 
+Etapy 1–3: wstępna baza, benchmarki, testy odporności. Etap 4: korekta daty Oleksego o jeden dzień (338→337), ponowne uruchomienie wszystkich analiz, ręczny audyt tabel i źródeł, PNG/SVG, treść wątku. Najważniejsze wyniki nie zmieniły się jakościowo. Pakiet GitHub: połączono cztery skrypty w jeden punkt wejścia, oddzielono dane wejściowe od wyników i usunięto zależność od konkretnej ścieżki fontów. Algorytmy, dane oraz oryginalne wykresy pozostawiono bez zmian. Nie pobierano nowych rewizji PKB. 
 
 
 ## Źródła i prawa do danych
